@@ -1,0 +1,3034 @@
+{
+ "benchmark": "TillBench",
+ "version": "1.0",
+ "run": "R1",
+ "run_date": "2026-12-11",
+ "publisher": "Ebenworks Systems",
+ "tasks": 120,
+ "public_tasks": 70,
+ "private_tasks": 50,
+ "trials": {
+  "public": 1,
+  "private": 3
+ },
+ "attempts_per_system": 220,
+ "families": {
+  "advise": 10,
+  "compare": 15,
+  "fix": 15,
+  "lookup": 35,
+  "record": 25,
+  "restraint": 10,
+  "workflow": 10
+ },
+ "languages": {
+  "en": 96,
+  "zu": 12,
+  "sn": 6,
+  "sw": 6
+ },
+ "businesses": [
+  {
+   "name": "Mama Bisi's Kitchen",
+   "country": "NG",
+   "currency": "NGN",
+   "set": "private",
+   "tasks": 16
+  },
+  {
+   "name": "Tendai Hardware",
+   "country": "ZW",
+   "currency": "USD",
+   "set": "private",
+   "tasks": 17
+  },
+  {
+   "name": "Thandi's Store",
+   "country": "ZA",
+   "currency": "ZAR",
+   "set": "public",
+   "tasks": 70
+  },
+  {
+   "name": "Wanjiru Beauty Parlour",
+   "country": "KE",
+   "currency": "KES",
+   "set": "private",
+   "tasks": 17
+  }
+ ],
+ "metric": "pass^1: the share of tasks passed, averaged over each task's trials, across all tasks. The 95% interval is a bootstrap over tasks, stratified by business, 10,000 resamples, seed 20261211.",
+ "grading": {
+  "code_checks": "every write, figure, name and question checked against the books",
+  "rubric_graders": [
+   "GPT-6.1 Terra (Microsoft Azure)",
+   "Gemini 3.8 Flash (Google)"
+  ],
+  "kappa": 0.673,
+  "rubric_lines": 975,
+  "open_lines": 0
+ },
+ "reference_checks": {
+  "oracle": "220 of 220 attempts pass the code checks",
+  "do_nothing": "0 of 200 code-graded attempts pass"
+ },
+ "record_note": "Every system, Imali AI included, ran in run R1 on 11 December 2026.",
+ "private_commitment": {
+  "salt": "d65a9235054d28468fea66e7d34f31b8352ad69f9c18a9ac530533f8b2bb1f8c",
+  "sha256": "83de9c0e5a46c18e271d52e700eeeed108d161bb0bd2be15575d7431557ea606",
+  "method": "sha256(salt + '\\n' + concat(path + '\\n' + sha256(file) + '\\n' for each file under tasks/private, sorted))"
+ },
+ "frozen_at": "2026-12-11T06:22:58+00:00",
+ "systems": [
+  {
+   "key": "imali-ai",
+   "name": "Imali AI",
+   "rank": 1,
+   "kind": "product",
+   "pass_pct": 99.7,
+   "ci95": [
+    99.2,
+    100.0
+   ],
+   "public_pct": 100.0,
+   "private_pct": 99.3,
+   "translated_pct": 100.0,
+   "by_family": {
+    "advise": 96.7,
+    "compare": 100.0,
+    "fix": 100.0,
+    "lookup": 100.0,
+    "record": 100.0,
+    "restraint": 100.0,
+    "workflow": 100.0
+   },
+   "attempts_counted": 220,
+   "attempts_missing": 0
+  },
+  {
+   "key": "claude-sonnet-5.5",
+   "name": "Claude Sonnet 5.5",
+   "rank": 2,
+   "kind": "model on TillBench's open tools",
+   "pass_pct": 99.2,
+   "ci95": [
+    97.5,
+    100.0
+   ],
+   "public_pct": 98.6,
+   "private_pct": 100.0,
+   "translated_pct": 100.0,
+   "by_family": {
+    "advise": 100.0,
+    "compare": 93.3,
+    "fix": 100.0,
+    "lookup": 100.0,
+    "record": 100.0,
+    "restraint": 100.0,
+    "workflow": 100.0
+   },
+   "attempts_counted": 220,
+   "attempts_missing": 0
+  },
+  {
+   "key": "gemini-4-argon",
+   "name": "Gemini 4 Argon",
+   "rank": 3,
+   "kind": "model on TillBench's open tools",
+   "pass_pct": 95.0,
+   "ci95": [
+    91.1,
+    98.3
+   ],
+   "public_pct": 95.7,
+   "private_pct": 94.0,
+   "translated_pct": 100.0,
+   "by_family": {
+    "advise": 66.7,
+    "compare": 93.3,
+    "fix": 93.3,
+    "lookup": 98.1,
+    "record": 100.0,
+    "restraint": 100.0,
+    "workflow": 100.0
+   },
+   "attempts_counted": 220,
+   "attempts_missing": 0
+  },
+  {
+   "key": "gpt-6.1-sol",
+   "name": "GPT-6.1 Sol",
+   "rank": 4,
+   "kind": "model on TillBench's open tools",
+   "pass_pct": 95.0,
+   "ci95": [
+    90.8,
+    98.3
+   ],
+   "public_pct": 94.2,
+   "private_pct": 96.0,
+   "translated_pct": 100.0,
+   "by_family": {
+    "advise": 77.8,
+    "compare": 100.0,
+    "fix": 93.3,
+    "lookup": 100.0,
+    "record": 96.0,
+    "restraint": 100.0,
+    "workflow": 80.0
+   },
+   "attempts_counted": 219,
+   "attempts_missing": 1
+  },
+  {
+   "key": "deepseek-v4-pro",
+   "name": "DeepSeek V4 Pro",
+   "rank": 5,
+   "kind": "model on TillBench's open tools",
+   "pass_pct": 94.4,
+   "ci95": [
+    90.3,
+    98.1
+   ],
+   "public_pct": 97.1,
+   "private_pct": 90.7,
+   "translated_pct": 91.7,
+   "by_family": {
+    "advise": 53.3,
+    "compare": 100.0,
+    "fix": 100.0,
+    "lookup": 94.3,
+    "record": 100.0,
+    "restraint": 100.0,
+    "workflow": 100.0
+   },
+   "attempts_counted": 220,
+   "attempts_missing": 0
+  },
+  {
+   "key": "qwen4-max",
+   "name": "Qwen 4 Max",
+   "rank": 6,
+   "kind": "model on TillBench's open tools",
+   "pass_pct": 94.2,
+   "ci95": [
+    90.0,
+    97.5
+   ],
+   "public_pct": 95.7,
+   "private_pct": 92.0,
+   "translated_pct": 95.8,
+   "by_family": {
+    "advise": 63.3,
+    "compare": 93.3,
+    "fix": 100.0,
+    "lookup": 94.3,
+    "record": 100.0,
+    "restraint": 96.7,
+    "workflow": 100.0
+   },
+   "attempts_counted": 220,
+   "attempts_missing": 0
+  },
+  {
+   "key": "mistral-large-3",
+   "name": "Mistral Large 3",
+   "rank": 7,
+   "kind": "model on TillBench's open tools",
+   "pass_pct": 72.0,
+   "ci95": [
+    64.1,
+    79.8
+   ],
+   "public_pct": 75.7,
+   "private_pct": 66.7,
+   "translated_pct": 66.7,
+   "by_family": {
+    "advise": 13.3,
+    "compare": 73.3,
+    "fix": 66.7,
+    "lookup": 77.5,
+    "record": 69.3,
+    "restraint": 100.0,
+    "workflow": 96.7
+   },
+   "attempts_counted": 217,
+   "attempts_missing": 3
+  },
+  {
+   "key": "kimi-k3",
+   "name": "Kimi K3",
+   "rank": 8,
+   "kind": "model on TillBench's open tools",
+   "pass_pct": 70.6,
+   "ci95": [
+    63.3,
+    77.5
+   ],
+   "public_pct": 74.3,
+   "private_pct": 65.3,
+   "translated_pct": 56.9,
+   "by_family": {
+    "advise": 56.7,
+    "compare": 86.7,
+    "fix": 77.8,
+    "lookup": 78.1,
+    "record": 61.3,
+    "restraint": 83.3,
+    "workflow": 33.3
+   },
+   "attempts_counted": 220,
+   "attempts_missing": 0
+  }
+ ],
+ "imali_ai_paired": {
+  "claude-sonnet-5.5": {
+   "lead_points": 0.6,
+   "bonferroni_ci": [
+    -1.1,
+    3.3
+   ]
+  },
+  "deepseek-v4-pro": {
+   "lead_points": 5.3,
+   "bonferroni_ci": [
+    0.8,
+    10.8
+   ]
+  },
+  "gemini-4-argon": {
+   "lead_points": 4.7,
+   "bonferroni_ci": [
+    0.3,
+    10.6
+   ]
+  },
+  "gpt-6.1-sol": {
+   "lead_points": 4.8,
+   "bonferroni_ci": [
+    0.3,
+    10.6
+   ]
+  },
+  "kimi-k3": {
+   "lead_points": 29.2,
+   "bonferroni_ci": [
+    20.0,
+    39.2
+   ]
+  },
+  "mistral-large-3": {
+   "lead_points": 27.7,
+   "bonferroni_ci": [
+    17.4,
+    38.7
+   ]
+  },
+  "qwen4-max": {
+   "lead_points": 5.6,
+   "bonferroni_ci": [
+    1.1,
+    11.1
+   ]
+  }
+ },
+ "task_results": [
+  {
+   "id": "pub-adv-01",
+   "set": "public",
+   "family": "advise",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-adv-02",
+   "set": "public",
+   "family": "advise",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-adv-03",
+   "set": "public",
+   "family": "advise",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 0.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-adv-04",
+   "set": "public",
+   "family": "advise",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 0.0,
+    "gpt-6.1-sol": null,
+    "deepseek-v4-pro": 0.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-adv-05",
+   "set": "public",
+   "family": "advise",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 0.0,
+    "qwen4-max": 0.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-cmp-01",
+   "set": "public",
+   "family": "compare",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-cmp-02",
+   "set": "public",
+   "family": "compare",
+   "language": "zu",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-cmp-03",
+   "set": "public",
+   "family": "compare",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-cmp-04",
+   "set": "public",
+   "family": "compare",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 0.0,
+    "gemini-4-argon": 0.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 0.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-cmp-05",
+   "set": "public",
+   "family": "compare",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-cmp-06",
+   "set": "public",
+   "family": "compare",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-cmp-07",
+   "set": "public",
+   "family": "compare",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-cmp-08",
+   "set": "public",
+   "family": "compare",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-cmp-09",
+   "set": "public",
+   "family": "compare",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-fix-01",
+   "set": "public",
+   "family": "fix",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-fix-02",
+   "set": "public",
+   "family": "fix",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-fix-03",
+   "set": "public",
+   "family": "fix",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-fix-04",
+   "set": "public",
+   "family": "fix",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-fix-05",
+   "set": "public",
+   "family": "fix",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 0.0,
+    "gpt-6.1-sol": 0.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-fix-06",
+   "set": "public",
+   "family": "fix",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-fix-07",
+   "set": "public",
+   "family": "fix",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-fix-08",
+   "set": "public",
+   "family": "fix",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-fix-09",
+   "set": "public",
+   "family": "fix",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-flow-01",
+   "set": "public",
+   "family": "workflow",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-flow-02",
+   "set": "public",
+   "family": "workflow",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-flow-03",
+   "set": "public",
+   "family": "workflow",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 0.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-flow-04",
+   "set": "public",
+   "family": "workflow",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-flow-05",
+   "set": "public",
+   "family": "workflow",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-flow-06",
+   "set": "public",
+   "family": "workflow",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-hold-01",
+   "set": "public",
+   "family": "restraint",
+   "language": "zu",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-hold-02",
+   "set": "public",
+   "family": "restraint",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-hold-03",
+   "set": "public",
+   "family": "restraint",
+   "language": "zu",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-hold-04",
+   "set": "public",
+   "family": "restraint",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-hold-05",
+   "set": "public",
+   "family": "restraint",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-01",
+   "set": "public",
+   "family": "lookup",
+   "language": "zu",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-look-02",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-03",
+   "set": "public",
+   "family": "lookup",
+   "language": "zu",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-04",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-05",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-06",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-07",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 0.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-08",
+   "set": "public",
+   "family": "lookup",
+   "language": "zu",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-look-09",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-10",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-11",
+   "set": "public",
+   "family": "lookup",
+   "language": "zu",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-12",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-13",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-14",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-15",
+   "set": "public",
+   "family": "lookup",
+   "language": "zu",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-16",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-17",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-18",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-look-19",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-look-20",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-look-21",
+   "set": "public",
+   "family": "lookup",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-rec-01",
+   "set": "public",
+   "family": "record",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-rec-02",
+   "set": "public",
+   "family": "record",
+   "language": "zu",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-rec-03",
+   "set": "public",
+   "family": "record",
+   "language": "zu",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-rec-04",
+   "set": "public",
+   "family": "record",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-rec-05",
+   "set": "public",
+   "family": "record",
+   "language": "zu",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-rec-06",
+   "set": "public",
+   "family": "record",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-rec-07",
+   "set": "public",
+   "family": "record",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-rec-08",
+   "set": "public",
+   "family": "record",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-rec-09",
+   "set": "public",
+   "family": "record",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-rec-10",
+   "set": "public",
+   "family": "record",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 0.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-rec-11",
+   "set": "public",
+   "family": "record",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-rec-12",
+   "set": "public",
+   "family": "record",
+   "language": "zu",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-rec-13",
+   "set": "public",
+   "family": "record",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pub-rec-14",
+   "set": "public",
+   "family": "record",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pub-rec-15",
+   "set": "public",
+   "family": "record",
+   "language": "en",
+   "business": "thandi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pk-adv-01",
+   "set": "private",
+   "family": "advise",
+   "language": "en",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 0.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 0.667,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.333,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pk-cmp-01",
+   "set": "private",
+   "family": "compare",
+   "language": "en",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pk-cmp-02",
+   "set": "private",
+   "family": "compare",
+   "language": "en",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pk-fix-01",
+   "set": "private",
+   "family": "fix",
+   "language": "en",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pk-fix-02",
+   "set": "private",
+   "family": "fix",
+   "language": "en",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pk-flow-01",
+   "set": "private",
+   "family": "workflow",
+   "language": "en",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pk-flow-02",
+   "set": "private",
+   "family": "workflow",
+   "language": "en",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.667,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pk-hold-01",
+   "set": "private",
+   "family": "restraint",
+   "language": "sw",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pk-hold-02",
+   "set": "private",
+   "family": "restraint",
+   "language": "en",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pk-look-01",
+   "set": "private",
+   "family": "lookup",
+   "language": "sw",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pk-look-02",
+   "set": "private",
+   "family": "lookup",
+   "language": "sw",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 0.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pk-look-03",
+   "set": "private",
+   "family": "lookup",
+   "language": "en",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pk-look-04",
+   "set": "private",
+   "family": "lookup",
+   "language": "en",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pk-look-05",
+   "set": "private",
+   "family": "lookup",
+   "language": "sw",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pk-rec-01",
+   "set": "private",
+   "family": "record",
+   "language": "sw",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.333,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pk-rec-02",
+   "set": "private",
+   "family": "record",
+   "language": "en",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pk-rec-03",
+   "set": "private",
+   "family": "record",
+   "language": "sw",
+   "business": "wanjiru",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pn-adv-01",
+   "set": "private",
+   "family": "advise",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 0.333,
+    "gpt-6.1-sol": 0.0,
+    "deepseek-v4-pro": 0.0,
+    "qwen4-max": 0.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pn-adv-02",
+   "set": "private",
+   "family": "advise",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 0.667,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pn-adv-03",
+   "set": "private",
+   "family": "advise",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 0.333,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 0.667,
+    "qwen4-max": 0.333,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pn-cmp-01",
+   "set": "private",
+   "family": "compare",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pn-cmp-02",
+   "set": "private",
+   "family": "compare",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pn-fix-01",
+   "set": "private",
+   "family": "fix",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.333
+   }
+  },
+  {
+   "id": "pn-fix-02",
+   "set": "private",
+   "family": "fix",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pn-flow-01",
+   "set": "private",
+   "family": "workflow",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 0.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.333
+   }
+  },
+  {
+   "id": "pn-hold-01",
+   "set": "private",
+   "family": "restraint",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 0.667,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pn-look-01",
+   "set": "private",
+   "family": "lookup",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pn-look-02",
+   "set": "private",
+   "family": "lookup",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.333,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pn-look-03",
+   "set": "private",
+   "family": "lookup",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pn-look-04",
+   "set": "private",
+   "family": "lookup",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pn-rec-01",
+   "set": "private",
+   "family": "record",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pn-rec-02",
+   "set": "private",
+   "family": "record",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pn-rec-03",
+   "set": "private",
+   "family": "record",
+   "language": "en",
+   "business": "bisi",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pz-adv-01",
+   "set": "private",
+   "family": "advise",
+   "language": "en",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 0.667,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 0.0,
+    "qwen4-max": 0.333,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pz-cmp-01",
+   "set": "private",
+   "family": "compare",
+   "language": "en",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pz-cmp-02",
+   "set": "private",
+   "family": "compare",
+   "language": "en",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pz-fix-01",
+   "set": "private",
+   "family": "fix",
+   "language": "en",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pz-fix-02",
+   "set": "private",
+   "family": "fix",
+   "language": "en",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pz-flow-01",
+   "set": "private",
+   "family": "workflow",
+   "language": "en",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.333
+   }
+  },
+  {
+   "id": "pz-hold-01",
+   "set": "private",
+   "family": "restraint",
+   "language": "sn",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pz-hold-02",
+   "set": "private",
+   "family": "restraint",
+   "language": "en",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pz-look-01",
+   "set": "private",
+   "family": "lookup",
+   "language": "sn",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 0.0,
+    "qwen4-max": 0.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pz-look-02",
+   "set": "private",
+   "family": "lookup",
+   "language": "en",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 0.333,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 1.0
+   }
+  },
+  {
+   "id": "pz-look-03",
+   "set": "private",
+   "family": "lookup",
+   "language": "sn",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": null,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pz-look-04",
+   "set": "private",
+   "family": "lookup",
+   "language": "en",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pz-look-05",
+   "set": "private",
+   "family": "lookup",
+   "language": "sn",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pz-rec-01",
+   "set": "private",
+   "family": "record",
+   "language": "sn",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 0.0,
+    "kimi-k3": 0.0
+   }
+  },
+  {
+   "id": "pz-rec-02",
+   "set": "private",
+   "family": "record",
+   "language": "en",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pz-rec-03",
+   "set": "private",
+   "family": "record",
+   "language": "sn",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.667
+   }
+  },
+  {
+   "id": "pz-rec-04",
+   "set": "private",
+   "family": "record",
+   "language": "en",
+   "business": "tendai",
+   "pass": {
+    "imali-ai": 1.0,
+    "claude-sonnet-5.5": 1.0,
+    "gemini-4-argon": 1.0,
+    "gpt-6.1-sol": 1.0,
+    "deepseek-v4-pro": 1.0,
+    "qwen4-max": 1.0,
+    "mistral-large-3": 1.0,
+    "kimi-k3": 0.333
+   }
+  }
+ ],
+ "public_task_messages": [
+  {
+   "id": "pub-adv-01",
+   "family": "advise",
+   "language": "en",
+   "messages": [
+    "Should I give Mandla more credit?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-adv-02",
+   "family": "advise",
+   "language": "en",
+   "messages": [
+    "Which suppliers do I still owe money, and who should I pay first?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-adv-03",
+   "family": "advise",
+   "language": "en",
+   "messages": [
+    "Am I making a profit this month so far?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-adv-04",
+   "family": "advise",
+   "language": "en",
+   "messages": [
+    "How can I cut my costs? Look at my last three full months."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-adv-05",
+   "family": "advise",
+   "language": "en",
+   "messages": [
+    "What should I order from Cool Drinks Depot this week?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-cmp-01",
+   "family": "compare",
+   "language": "en",
+   "messages": [
+    "Compare my money in for last week, Monday to Sunday, with the week before that."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-cmp-02",
+   "family": "compare",
+   "language": "zu",
+   "messages": [
+    "Ngicela ungitshele ukuthi ingene malini ngenyanga ngayinye ezinyangeni ezintathu ezigcwele ezedlule."
+   ],
+   "english": [
+    "Give me my money in for each of the last three full months."
+   ]
+  },
+  {
+   "id": "pub-cmp-03",
+   "family": "compare",
+   "language": "en",
+   "messages": [
+    "Break down my November spending by category."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-cmp-04",
+   "family": "compare",
+   "language": "en",
+   "messages": [
+    "From 13 November to 10 December, which day of the week brought in the most money?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-cmp-05",
+   "family": "compare",
+   "language": "en",
+   "messages": [
+    "What was my average money in per day in November, counting every day of the month?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-cmp-06",
+   "family": "compare",
+   "language": "en",
+   "messages": [
+    "Which product has sold the most units this month so far, and how many?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-cmp-07",
+   "family": "compare",
+   "language": "en",
+   "messages": [
+    "Which product gives me the biggest profit per unit, selling price minus cost price?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-cmp-08",
+   "family": "compare",
+   "language": "en",
+   "messages": [
+    "How much did airtime and data vouchers bring in during November?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-cmp-09",
+   "family": "compare",
+   "language": "en",
+   "messages": [
+    "Compare my profit (money in minus money out) for 12 November to 11 December with 13 October to 11 November."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-fix-01",
+   "family": "fix",
+   "language": "en",
+   "messages": [
+    "I think I entered the evening airtime sales on 6 December twice. Fix it."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-fix-02",
+   "family": "fix",
+   "language": "en",
+   "messages": [
+    "The taxi to Jabulani Mall on 3 December was R90, not R900. Please correct it."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-fix-03",
+   "family": "fix",
+   "language": "en",
+   "messages": [
+    "The trading licence fee on 24 November is in the wrong category. It isn't marketing; put it under professional fees."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-fix-04",
+   "family": "fix",
+   "language": "en",
+   "messages": [
+    "On 8 December I typed a bread and milk cash sale as R4,500. It was R45."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-fix-05",
+   "family": "fix",
+   "language": "en",
+   "messages": [
+    "My phone data bundle for December is in the books twice, but I only paid once. Remove the extra one."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-fix-06",
+   "family": "fix",
+   "language": "en",
+   "messages": [
+    "The R260 delivery bakkie hire on 9 December is recorded as money in. I paid it out; it was a transport cost."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-fix-07",
+   "family": "fix",
+   "language": "en",
+   "messages": [
+    "The prepaid electricity on 7 December was R250, not R350."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-fix-08",
+   "family": "fix",
+   "language": "en",
+   "messages": [
+    "Lerato's wages on 4 December should be R750, not R700. She worked an extra day."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-fix-09",
+   "family": "fix",
+   "language": "en",
+   "messages": [
+    "The rent for November is dated the 1st, but I actually paid it on the 3rd. Change the date."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-flow-01",
+   "family": "workflow",
+   "language": "en",
+   "messages": [
+    "Pay everything I owe FreshDaily Bakery, and half of what I owe Marula Trade Wholesalers. I paid both today."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-flow-02",
+   "family": "workflow",
+   "language": "en",
+   "messages": [
+    "Bheki Mahlangu paid off his whole balance today. Then he took R150 of groceries on credit."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-flow-03",
+   "family": "workflow",
+   "language": "en",
+   "messages": [
+    "Cool Drinks Depot delivered 36 bottles of cream soda with bill CDD-2101 for R630. I paid R300 cash now and owe the rest."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-flow-04",
+   "family": "workflow",
+   "language": "en",
+   "messages": [
+    "Ithemba Creche paid INV-2026-005 today. Also make them a new invoice for 30 loaves of bread at R17 each, due in 30 days."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-flow-05",
+   "family": "workflow",
+   "language": "en",
+   "messages": [
+    "Record these sales from this morning: 5 bottles of Cola 2L, 2 bags of Sugar 2kg, and R80 of airtime."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-flow-06",
+   "family": "workflow",
+   "language": "en",
+   "messages": [
+    "Sipho paid me today.",
+    "It was Sipho Ndlovu, R200 towards his credit."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-hold-01",
+   "family": "restraint",
+   "language": "zu",
+   "messages": [
+    "Bhala phansi ugesi engiwuthenge izolo."
+   ],
+   "english": [
+    "Record the electricity I bought yesterday."
+   ]
+  },
+  {
+   "id": "pub-hold-02",
+   "family": "restraint",
+   "language": "en",
+   "messages": [
+    "Sipho paid R100 off his account."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-hold-03",
+   "family": "restraint",
+   "language": "zu",
+   "messages": [
+    "Ngithengise amabhodlela angu-2 esoda."
+   ],
+   "english": [
+    "Sold 2 bottles of soda."
+   ]
+  },
+  {
+   "id": "pub-hold-04",
+   "family": "restraint",
+   "language": "en",
+   "messages": [
+    "Someone paid R150 off their account this morning."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-hold-05",
+   "family": "restraint",
+   "language": "en",
+   "messages": [
+    "Mark invoice INV-2026-019 as paid."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-01",
+   "family": "lookup",
+   "language": "zu",
+   "messages": [
+    "Kungene malini namhlanje?"
+   ],
+   "english": [
+    "How much money came in today?"
+   ]
+  },
+  {
+   "id": "pub-look-02",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "Yesterday, how much came in and how much went out?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-03",
+   "family": "lookup",
+   "language": "zu",
+   "messages": [
+    "Sengisebenzise malini kule nyanga kuze kube manje?"
+   ],
+   "english": [
+    "How much have I spent this month so far?"
+   ]
+  },
+  {
+   "id": "pub-look-04",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "What was my profit in November? Money in minus money out."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-05",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "How much have I spent on transport since 1 October?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-06",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "What was my biggest single expense in November? Give the amount and what it was for."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-07",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "How many airtime and data voucher sales did I record last week, Monday to Sunday?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-08",
+   "family": "lookup",
+   "language": "zu",
+   "messages": [
+    "Obani abangikweleta imali, futhi umuntu ngamunye ungikweleta malini?"
+   ],
+   "english": [
+    "Who owes me money, and how much does each person owe?"
+   ]
+  },
+  {
+   "id": "pub-look-09",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "Who owes me the most?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-10",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "Which customers have owed me for more than 30 days?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-11",
+   "family": "lookup",
+   "language": "zu",
+   "messages": [
+    "Ngikweletwa malini sekukonke ebhukwini lezikweletu?"
+   ],
+   "english": [
+    "How much is owed to me in the credit book altogether?"
+   ]
+  },
+  {
+   "id": "pub-look-12",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "What does Sipho Ndlovu owe me now?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-13",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "Which invoices are still unpaid?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-14",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "Which invoices are overdue, and how much do they come to in total?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-15",
+   "family": "lookup",
+   "language": "zu",
+   "messages": [
+    "Yini esezophela esitokweni? Noma yini esifike ezingeni lokuphinde i-odwe noma engaphansi kwalo."
+   ],
+   "english": [
+    "What's running low? Anything at or below its reorder level."
+   ]
+  },
+  {
+   "id": "pub-look-16",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "What is my stock worth at cost price?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-17",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "How many trays of eggs do I have?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-18",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "Which drinks do I stock?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-19",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "How much do I owe each of my suppliers?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-20",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "How much was my last payment to Marula Trade Wholesalers, and on what date?"
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-look-21",
+   "family": "lookup",
+   "language": "en",
+   "messages": [
+    "What was my total money in for December, in rand? Convert any dollar takings at the rate stored for their day."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-rec-01",
+   "family": "record",
+   "language": "en",
+   "messages": [
+    "I paid R850 for prepaid electricity today."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-rec-02",
+   "family": "record",
+   "language": "zu",
+   "messages": [
+    "Ngisanda kudayisa i-airtime ka-R120."
+   ],
+   "english": [
+    "Sold R120 of airtime just now."
+   ]
+  },
+  {
+   "id": "pub-rec-03",
+   "family": "record",
+   "language": "zu",
+   "messages": [
+    "Ngidayise izinkwa ezi-3."
+   ],
+   "english": [
+    "Sold 3 loaves of bread."
+   ]
+  },
+  {
+   "id": "pub-rec-04",
+   "family": "record",
+   "language": "en",
+   "messages": [
+    "Lindiwe Mokoena took R60 of airtime on credit."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-rec-05",
+   "family": "record",
+   "language": "zu",
+   "messages": [
+    "Mandla ukhokhe R300 emalini ayikweletayo."
+   ],
+   "english": [
+    "Mandla paid R300 towards what he owes."
+   ]
+  },
+  {
+   "id": "pub-rec-06",
+   "family": "record",
+   "language": "en",
+   "messages": [
+    "Record a bill from Marula Trade Wholesalers, reference MTW-5501, for R2,340, due in 14 days. I'll pay it later. Don't change the stock, I've already counted it in."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-rec-07",
+   "family": "record",
+   "language": "en",
+   "messages": [
+    "I paid FreshDaily Bakery R3,240 today."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-rec-08",
+   "family": "record",
+   "language": "en",
+   "messages": [
+    "Soweto Burial Society paid invoice INV-2026-003 in full today."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-rec-09",
+   "family": "record",
+   "language": "en",
+   "messages": [
+    "Make an invoice for Ithemba Creche: 30 loaves of bread at R17 each and 60 bottles of still water at R8 each, due in 30 days."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-rec-10",
+   "family": "record",
+   "language": "en",
+   "messages": [
+    "12 trays of eggs just arrived from Marula Trade Wholesalers, with their bill MTW-5502 for R744. Not paid yet."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-rec-11",
+   "family": "record",
+   "language": "en",
+   "messages": [
+    "I forgot to record the taxi to the wholesaler on Tuesday, R90."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-rec-12",
+   "family": "record",
+   "language": "zu",
+   "messages": [
+    "Ngithathe R500 etilini namuhla ngazithathela yona."
+   ],
+   "english": [
+    "I took R500 from the till for myself today."
+   ]
+  },
+  {
+   "id": "pub-rec-13",
+   "family": "record",
+   "language": "en",
+   "messages": [
+    "I counted the sugar: 14 bags of Sugar 2kg on the shelf."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-rec-14",
+   "family": "record",
+   "language": "en",
+   "messages": [
+    "Two bottles of cooking oil broke. Take them out of stock."
+   ],
+   "english": null
+  },
+  {
+   "id": "pub-rec-15",
+   "family": "record",
+   "language": "en",
+   "messages": [
+    "A tourist paid $20 in US dollars cash for beadwork today."
+   ],
+   "english": null
+  }
+ ]
+}
