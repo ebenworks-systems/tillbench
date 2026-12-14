@@ -15,6 +15,12 @@
 | 7 | <img src="docs/assets/logos/mistral.svg" width="18" height="18" alt=""> Mistral Large 3 | Mistral AI | 72.0% | 64.1 to 79.8 |
 | 8 | <img src="docs/assets/logos/kimi.svg" width="18" height="18" alt=""> Kimi K3 | Moonshot AI | 70.6% | 63.3 to 77.5 |
 
+## Key results
+
+- Imali AI is the only product on the board. The other seven systems are AI models run on TillBench’s open tools, and it passed more tasks than every one of them.
+- It passed all 70 public tasks and all 24 messages written in isiZulu, chiShona and Kiswahili.
+- It passed 119 of the 120 tasks on every trial and scored a perfect 100.0 in six of the seven kinds of work.
+
 ## What it tests
 
 Every task is a message a business owner sends: record a sale, look up who owes money, compare two weeks, fix an entry, ask before acting on an open request, or advise from the records. A system passes when the books end up right and the reply is right.
@@ -35,6 +41,7 @@ Every system, Imali AI included, ran in run R1 on 11 December 2026.
 - [`data/tillbench-r1.json`](data/tillbench-r1.json): the whole results file, also served at [imaliai.co.za](https://imaliai.co.za/benchmark/tillbench/tillbench-r1.json).
 - [`data/systems-r1.jsonl`](data/systems-r1.jsonl): one row per system with its overall, public, private, translated and per-family pass rates and the attempts counted.
 - [`data/task-results-r1.jsonl`](data/task-results-r1.jsonl): one row per task with each system’s pass share. Public rows carry the owner’s messages, and an English source line for a translated message. Private rows carry the id, family and language only.
+- [`hf/README.md`](hf/README.md): the source of the [Hugging Face dataset card](https://huggingface.co/datasets/ebenworks/tillbench).
 
 The private tasks stay private. Their files were fixed before the run by a salted SHA-256 fingerprint: `83de9c0e5a46c18e271d52e700eeeed108d161bb0bd2be15575d7431557ea606`, with salt `d65a9235054d28468fea66e7d34f31b8352ad69f9c18a9ac530533f8b2bb1f8c`, computed as `sha256(salt + '\n' + concat(path + '\n' + sha256(file) + '\n' for each file under tasks/private, sorted))`.
 
@@ -45,6 +52,18 @@ Any AI system that keeps books through tool calls can join the board. Send its n
 ## Citation
 
 Ebenworks. *TillBench*. Run R1. Hugging Face, 11 December 2026. [DOI 10.57967/hf/12364](https://doi.org/10.57967/hf/12364).
+
+```bibtex
+@misc{ebenworks2026tillbench,
+  author    = {{Ebenworks}},
+  title     = {{TillBench}: Run {R1}},
+  year      = {2026},
+  month     = dec,
+  publisher = {Hugging Face},
+  doi       = {10.57967/hf/12364},
+  url       = {https://huggingface.co/datasets/ebenworks/tillbench}
+}
+```
 
 ## Rights and reuse
 

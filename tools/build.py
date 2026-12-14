@@ -88,7 +88,11 @@ def facts(d: dict) -> dict:
     families = sorted(d["families"].items(), key=lambda kv: FAMILY_ORDER.index(kv[0]))
     businesses = sorted(d["businesses"], key=lambda b: (b["set"] != "public", list(COUNTRY_NAMES).index(b["country"])))
     interval = d["metric"].split("The 95% interval is ", 1)[1].rstrip(".")
+    products = [s for s in systems if s.get("kind") == "product"]
     return {
+        "only_product": products == [leader],
+        "clean_tasks": sum(1 for t in d["task_results"] if t["pass"].get(leader["key"]) == 1),
+        "fam100": sum(1 for v in leader["by_family"].values() if v == 100.0),
         "systems": systems,
         "places": places(systems),
         "leader": leader,
@@ -192,6 +196,20 @@ def readme(d: dict, f: dict) -> str:
         f"{s['name']} | {BRANDS[s['key']][0]} | {pct(s['pass_pct'])} | {s['ci95'][0]:.1f} to {s['ci95'][1]:.1f} |"
         for p, s in zip(f["places"], f["systems"])
     )
+    key_results = []
+    if f["only_product"]:
+        key_results.append(
+            f"{lead['name']} is the only product on the board. The other {word(f['models'])} systems are AI models run "
+            "on TillBench’s open tools, and it passed more tasks than every one of them."
+        )
+    if lead["public_pct"] == 100.0 and lead["translated_pct"] == 100.0:
+        key_results.append(
+            f"It passed all {f['public']} public tasks and all {f['translated']} messages written in {lang_names(f)}."
+        )
+    key_results.append(
+        f"It passed {f['clean_tasks']} of the {f['tasks']} tasks on every trial and scored a perfect 100.0 in "
+        f"{word(f['fam100'])} of the {word(len(f['families']))} kinds of work."
+    )
     c = f["commitment"]
     return f"""<p><img src="docs/assets/tillbench-logo.svg" alt="TillBench" height="48"></p>
 
@@ -202,6 +220,10 @@ def readme(d: dict, f: dict) -> str:
 | Place | System | Maker | Tasks passed | 95% interval |
 |---:|---|---|---:|---:|
 {rows}
+
+## Key results
+
+{chr(10).join("- " + line for line in key_results)}
 
 ## What it tests
 
@@ -218,6 +240,7 @@ The {f['tasks']} tasks cover seven kinds of work: {family_list(f)}. They come fr
 - [`data/tillbench-r1.json`](data/tillbench-r1.json): the whole results file, also served at [imaliai.co.za]({SITE}tillbench/tillbench-r1.json).
 - [`data/systems-r1.jsonl`](data/systems-r1.jsonl): one row per system with its overall, public, private, translated and per-family pass rates and the attempts counted.
 - [`data/task-results-r1.jsonl`](data/task-results-r1.jsonl): one row per task with each system’s pass share. Public rows carry the owner’s messages, and an English source line for a translated message. Private rows carry the id, family and language only.
+- [`hf/README.md`](hf/README.md): the source of the [Hugging Face dataset card]({HF}).
 
 The private tasks stay private. Their files were fixed before the run by a salted SHA-256 fingerprint: `{c['sha256']}`, with salt `{c['salt']}`, computed as `{c['method']}`.
 
@@ -228,6 +251,18 @@ Any AI system that keeps books through tool calls can join the board. Send its n
 ## Citation
 
 Ebenworks. *TillBench*. Run {f['run']}. Hugging Face, {f['date']}. [DOI {DOI}](https://doi.org/{DOI}).
+
+```bibtex
+@misc{{ebenworks2026tillbench,
+  author    = {{{{Ebenworks}}}},
+  title     = {{{{TillBench}}: Run {{{f['run']}}}}},
+  year      = {{2026}},
+  month     = dec,
+  publisher = {{Hugging Face}},
+  doi       = {{{DOI}}},
+  url       = {{{HF}}}
+}}
+```
 
 ## Rights and reuse
 
@@ -269,6 +304,12 @@ def page(d: dict, f: dict) -> str:
         for s in f["systems"]
     )
     method = "".join(f"<p>{e(line)}</p>" for line in page_method(f))
+    perfect = ""
+    if lead["public_pct"] == 100.0 and lead["translated_pct"] == 100.0:
+        perfect = (
+            f" It passed all {f['public']} public tasks and all {f['translated']} messages in "
+            f"{lang_names(f)}, on every trial."
+        )
     title = f"TillBench: {lead['name']} ranks #1 of {word(f['count'])} systems"
     desc = (
         f"{lead['name']} passed {pct(lead['pass_pct'])} of TillBench’s {f['tasks']} bookkeeping tasks, #1 of "
@@ -392,7 +433,7 @@ footer p {{ margin: 0 0 6px; }}
   <div class="wrap hero">
     <div>
       <h1>How well does an AI keep a small business’s books?</h1>
-      <p class="lead">TillBench sends {f['tasks']} owner messages to each system and checks the books afterwards. In run {f['run']}, {e(lead['name'])} ranked #1 of {word(f['count'])} systems.</p>
+      <p class="lead">TillBench sends {f['tasks']} owner messages to each system and checks the books afterwards. In run {f['run']}, {e(lead['name'])} ranked #1 of {word(f['count'])} systems, passing more tasks than every model on the board.{perfect}</p>
       <div class="actions"><a class="btn primary" href="{SUBMIT}">Submit a system</a><a class="btn" href="https://github.com/ebenworks-systems/tillbench/tree/main/data">Download the results</a></div>
     </div>
     <p class="score"><span translate="no">{e(lead['name'])}, tasks passed</span><strong>{pct(lead['pass_pct'])}</strong><small>of {f['tasks']} tasks, across {f['attempts']} attempts</small></p>
